@@ -54,6 +54,6 @@ h4 {
     display: none;
 }
 
-.complete {
+.completed {
     text-decoration: line-through;
 }
