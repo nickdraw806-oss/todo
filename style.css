@@ -1,0 +1,59 @@
+h2 {
+    padding: 5px;
+    margin: 0px;
+}
+
+h4 {
+    padding: 5px;
+    margin: 0px;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.week-days-container {
+    border: 1px solid #000000;
+    padding: 10px;
+    margin: 10px
+}
+
+.todo-container {
+    border: 1px solid #000000;
+    padding: 10px;
+    margin: 10px;
+    flex-direction: row;
+}
+
+.week-day {
+    border: 1px solid #000000;
+    padding: 5px;
+    margin: 5px
+}
+
+.todo-item {
+    border: 1px solid #000000;
+    padding: 5px;
+    margin: 5px;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    padding: 5px;
+}
+
+.tuesday-container,
+.wednesday-container,
+.thursday-container,
+.friday-container,
+.saturday-container,
+.sunday-container {
+    display: none;
+}
+
+.complete {
+    text-decoration: line-through;
+}
