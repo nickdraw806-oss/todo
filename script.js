@@ -157,7 +157,7 @@ const addTask = (list) => {
         list.appendChild(newTask);
         taskInput.value = '';
     }
-    itemVisibilityCheck(list, 0); // program needs to know which "no tasks" tag to show
+    itemVisibilityCheck(list, 0); // program needs to know which "no tasks" tag to show (maybe make assosiations with the lists and numbers)
 };
 
 addTaskBtn.addEventListener('click', (e) => {
