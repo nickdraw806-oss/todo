@@ -14,7 +14,28 @@ const fridayLink = document.querySelector('.friday-link');
 const saturdayLink = document.querySelector('.saturday-link');
 const sundayLink = document.querySelector('.sunday-link');
 
+const mondayList = document.querySelector('.monday-container .todo-list');
+const tuesdayList = document.querySelector('.tuesday-container .todo-list');
+const wednesdayList = document.querySelector('.wednesday-container .todo-list');
+const thursdayList = document.querySelector('.thursday-container .todo-list');
+const fridayList = document.querySelector('.friday-container .todo-list');
+const saturdayList = document.querySelector('.saturday-container .todo-list');
+const sundayList = document.querySelector('.sunday-container .todo-list');
+
+const todoLists = document.querySelectorAll('.todo-list');
+const noTasksMessages = document.querySelectorAll('.no-tasks');
+
 let visibleDay = "monday";
+
+const itemVisibilityCheck = (list, index) => {
+        if (list.children.length === 0) {
+        todoLists[index].style.display = 'none';
+        noTasksMessages[index].style.display = 'block';
+    } else {
+        todoLists[index].style.display = 'flex';
+        noTasksMessages[index].style.display = 'none';
+    }
+}
 
 mondayLink.addEventListener('click', () => {
     mondayContainer.style.display = 'block';
@@ -25,6 +46,7 @@ mondayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
     visibleDay = 'monday';
+    itemVisibilityCheck(mondayList, 0);
 });
 
 tuesdayLink.addEventListener('click', () => {
@@ -36,6 +58,7 @@ tuesdayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
     visibleDay = 'tuesday';
+    itemVisibilityCheck(tuesdayList, 1);
 });
 
 wednesdayLink.addEventListener('click', () => {
@@ -47,6 +70,7 @@ wednesdayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
     visibleDay = 'wednesday';
+    itemVisibilityCheck(wednesdayList, 2);
 });
 
 thursdayLink.addEventListener('click', () => {
@@ -58,6 +82,7 @@ thursdayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
     visibleDay = 'thursday';
+    itemVisibilityCheck(thursdayList, 3);
 });
 
 fridayLink.addEventListener('click', () => {
@@ -69,6 +94,7 @@ fridayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
     visibleDay = 'friday';
+    itemVisibilityCheck(fridayList, 4);
 });
 
 saturdayLink.addEventListener('click', () => {
@@ -80,6 +106,7 @@ saturdayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'block';
     sundayContainer.style.display = 'none';
     visibleDay = 'saturday';
+    itemVisibilityCheck(saturdayList, 5);
 });
 
 sundayLink.addEventListener('click', () => {
@@ -91,6 +118,7 @@ sundayLink.addEventListener('click', () => {
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'block';
     visibleDay = 'sunday';
+    itemVisibilityCheck(sundayList, 6);
 });
 
 const todoItems = document.querySelectorAll('.todo-item');
@@ -129,6 +157,7 @@ const addTask = (list) => {
         list.appendChild(newTask);
         taskInput.value = '';
     }
+    itemVisibilityCheck(list, 0); // program needs to know which "no tasks" tag to show
 };
 
 addTaskBtn.addEventListener('click', (e) => {
@@ -137,25 +166,18 @@ addTaskBtn.addEventListener('click', (e) => {
         alert('Please select a day first.');
         return;
     } else if (visibleDay === 'monday') {
-        const mondayList = document.querySelector('.monday-container .todo-list');
         addTask(mondayList);
     } else if (visibleDay === 'tuesday') {
-        const tuesdayList = document.querySelector('.tuesday-container .todo-list');
         addTask(tuesdayList);
     } else if (visibleDay === 'wednesday') {
-        const wednesdayList = document.querySelector('.wednesday-container .todo-list');
         addTask(wednesdayList);
     } else if (visibleDay === 'thursday') {
-        const thursdayList = document.querySelector('.thursday-container .todo-list');
         addTask(thursdayList);
     } else if (visibleDay === 'friday') {
-        const fridayList = document.querySelector('.friday-container .todo-list');
         addTask(fridayList);
     } else if (visibleDay === 'saturday') {
-        const saturdayList = document.querySelector('.saturday-container .todo-list');
         addTask(saturdayList);
     } else if (visibleDay === 'sunday') {
-        const sundayList = document.querySelector('.sunday-container .todo-list');
         addTask(sundayList);
     }
 });

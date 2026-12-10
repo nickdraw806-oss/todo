@@ -63,6 +63,7 @@ h4 {
 
 .task-input {
     border: 1px solid #000000;
+    padding: 4px;
 }
 
 .task-input:focus {
@@ -87,7 +88,7 @@ hr {
 }
 
 .todo-list {
-    display: flex;
+    display: none;
     flex-direction: column;
     padding: 5px;
 }
@@ -106,6 +107,40 @@ hr {
 }
 
 
+
+.monday-container h4 {
+    background-color: #87f1ff;
+}
+
+.tuesday-container h4 {
+    background-color: #ffb347;
+}
+
+.wednesday-container h4 {
+    background-color: #ff6961;
+}
+
+.thursday-container h4  {
+    background-color: #f783ff;
+}
+
+.friday-container h4 {
+    background-color: #bd87ff;
+}
+
+.saturday-container h4 {
+    background-color: #7dffbe;
+}
+
+.sunday-container h4 {
+    background-color: #8791ff;
+}
+
+.no-tasks {
+    font-style: italic;
+    color: #555555;
+    display: block;
+}
 
 /* mint: #ADEBB3 */
 /* beige: #EDE8D0 */
