@@ -94,8 +94,8 @@ sundayLink.addEventListener('click', () => {
 });
 
 const todoItems = document.querySelectorAll('.todo-item');
-// this code is only needed only when initial tasks are present
-todoItems.forEach(item => { // add this functionability to newly created items
+// this code is only needed when initial tasks are present
+todoItems.forEach(item => {
     item.addEventListener('click', (e) => {
         e.preventDefault();
 

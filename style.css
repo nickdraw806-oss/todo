@@ -1,3 +1,13 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ADEBB3;
+}
+
+a {
+    text-decoration: none;
+    color: #000000;
+}
+
 h2 {
     padding: 5px;
     margin: 0px;
@@ -17,7 +27,8 @@ h4 {
 .week-days-container {
     border: 1px solid #000000;
     padding: 10px;
-    margin: 10px
+    margin: 10px;
+    background-color: #EDE8D0;
 }
 
 .todo-container {
@@ -25,6 +36,7 @@ h4 {
     padding: 10px;
     margin: 10px;
     flex-direction: row;
+    background-color: #EDE8D0;
 }
 
 .week-day {
@@ -33,10 +45,45 @@ h4 {
     margin: 5px
 }
 
+.week-day:hover {
+    background-color: whitesmoke;
+    cursor: pointer;
+}
+
 .todo-item {
     border: 1px solid #000000;
     padding: 5px;
     margin: 5px;
+}
+
+.todo-item:hover {
+    background-color: whitesmoke;
+    cursor: pointer;
+}
+
+.task-input {
+    border: 1px solid #000000;
+}
+
+.task-input:focus {
+    outline: none;
+    border: 1px solid #000000;
+}
+
+.create-task-btn {
+    border: 1px solid #000000;
+    background-color: whitesmoke;
+    padding: 3px;
+    margin: 5px;
+}
+
+.create-task-btn:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+hr {
+    border: 1px solid #000000;
 }
 
 .todo-list {
@@ -57,3 +104,8 @@ h4 {
 .completed {
     text-decoration: line-through;
 }
+
+
+
+/* mint: #ADEBB3 */
+/* beige: #EDE8D0 */
