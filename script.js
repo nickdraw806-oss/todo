@@ -36,6 +36,15 @@ const noTasksVisibilityCheck = (list, index) => {
     }
 }
 
+const trashVisibilityCheck = (list) => {
+    const container = list.parentElement;
+    const bin = container.querySelector('.trash-bin');
+    const hr = container.querySelector('.trash-bin-hr');
+    const hasItems = bin.children.length > 0;
+    bin.style.display = hasItems ? 'flex' : 'none';
+    hr.style.display = hasItems ? 'block' : 'none';
+};
+
 const noTasksAssosiations = {
     0: 'monday',
     1: 'tuesday',
@@ -63,6 +72,7 @@ mondayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(0);
     noTasksVisibilityCheck(mondayList, 0);
+    trashVisibilityCheck(mondayList);
 });
 
 tuesdayLink.addEventListener('click', () => {
@@ -75,6 +85,7 @@ tuesdayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(1);
     noTasksVisibilityCheck(tuesdayList, 1);
+    trashVisibilityCheck(tuesdayList);
 });
 
 wednesdayLink.addEventListener('click', () => {
@@ -87,6 +98,7 @@ wednesdayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(2);
     noTasksVisibilityCheck(wednesdayList, 2);
+    trashVisibilityCheck(wednesdayList);
 });
 
 thursdayLink.addEventListener('click', () => {
@@ -99,6 +111,7 @@ thursdayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(3);
     noTasksVisibilityCheck(thursdayList, 3);
+    trashVisibilityCheck(thursdayList);
 });
 
 fridayLink.addEventListener('click', () => {
@@ -111,6 +124,7 @@ fridayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(4);
     noTasksVisibilityCheck(fridayList, 4);
+    trashVisibilityCheck(fridayList);
 });
 
 saturdayLink.addEventListener('click', () => {
@@ -123,6 +137,7 @@ saturdayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'none';
     visibleDay = setVisibleDay(5);
     noTasksVisibilityCheck(saturdayList, 5);
+    trashVisibilityCheck(saturdayList);
 });
 
 sundayLink.addEventListener('click', () => {
@@ -135,21 +150,11 @@ sundayLink.addEventListener('click', () => {
     sundayContainer.style.display = 'block';
     visibleDay = setVisibleDay(6);
     noTasksVisibilityCheck(sundayList, 6);
+    trashVisibilityCheck(sundayList);
 });
 
-const todoItems = document.querySelectorAll('.todo-item');
-// this code is only needed when initial tasks are present
-todoItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-        e.preventDefault();
-
-        if (item.classList.contains('completed')) {
-            item.remove();
-        } else {
-            item.classList.add('completed');
-        }
-    });
-});
+[mondayList, tuesdayList, wednesdayList, thursdayList, fridayList, saturdayList, sundayList]
+    .forEach(trashVisibilityCheck);
 
 const addTaskBtn = document.querySelector('.create-task-btn');
 
@@ -157,6 +162,8 @@ const addTask = (list) => {
     const taskInput = document.querySelector('.task-input');
     const taskText = taskInput.value.trim();
     const currentDayIndex = Object.keys(noTasksAssosiations).find(key => noTasksAssosiations[key] === visibleDay);
+
+    const trashBin = list.parentElement.querySelector('.trash-bin');
 
     if (taskText) {
         const newTask = document.createElement('div');
@@ -177,9 +184,7 @@ const addTask = (list) => {
 
             if (taskTextElement.classList.contains('completed')) {
                 newTask.remove();
-                if (list.children.length === 0) {
-                    noTasksVisibilityCheck(list, currentDayIndex);
-                }
+                trashVisibilityCheck(list);
             } else {
                 const newTaskText = prompt('Edit task:', taskTextElement.textContent);
                 if (newTaskText !== null && newTaskText.trim() !== '') {
@@ -197,17 +202,23 @@ const addTask = (list) => {
             editBtn.classList.toggle('edit-item', !isCompleted);
             editBtn.classList.toggle('delete-item', isCompleted);
 
+            editBtn.innerHTML = isCompleted ? '&#10005;' : '&#x270E;';
+
             if (isCompleted) {
-                editBtn.innerHTML = '&#10005;';
+                trashBin.appendChild(newTask);
             } else {
-                editBtn.innerHTML = '&#x270E;';
+                list.appendChild(newTask);
             }
+
+            noTasksVisibilityCheck(list, currentDayIndex);
+            trashVisibilityCheck(list);
         });
 
         list.appendChild(newTask);
         taskInput.value = '';
     }
     noTasksVisibilityCheck(list, currentDayIndex);
+    trashVisibilityCheck(list);
 };
 
 addTaskBtn.addEventListener('click', (e) => {

@@ -59,6 +59,7 @@ h4 {
 .todo-item:hover {
     background-color: whitesmoke;
     cursor: pointer;
+    text-decoration: line-through;
 }
 
 .task-input {
@@ -93,6 +94,17 @@ hr {
     padding: 5px;
 }
 
+.trash-bin {
+    display: none;
+    flex-direction: column;
+    padding: 5px;
+}
+
+.trash-bin-hr {
+    display: none;
+    border: 1px solid #000000;
+}
+
 .tuesday-container,
 .wednesday-container,
 .thursday-container,
@@ -125,7 +137,7 @@ hr {
     background-color: #ff6961;
 }
 
-.thursday-container h4  {
+.thursday-container h4 {
     background-color: #f783ff;
 }
 
