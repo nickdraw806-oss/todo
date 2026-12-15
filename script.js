@@ -197,7 +197,14 @@ const addTask = (list) => {
 
         taskTextElement.addEventListener('click', (e) => {
             e.preventDefault();
-            const isCompleted = taskTextElement.classList.toggle('completed');
+            let isCompleted;
+            if (taskTextElement.classList.contains('completed')) {
+                taskTextElement.classList.remove('completed');
+                isCompleted = false;
+            } else {
+                taskTextElement.classList.add('completed');
+                isCompleted = true;
+            }
 
             editBtn.classList.toggle('edit-item', !isCompleted);
             editBtn.classList.toggle('delete-item', isCompleted);
