@@ -158,22 +158,43 @@ const addTask = (list) => {
     const taskText = taskInput.value.trim();
     const currentDayIndex = Object.keys(noTasksAssosiations).find(key => noTasksAssosiations[key] === visibleDay);
     if (taskText) {
-        const newTask = document.createElement('a');
-        newTask.href = '#';
-        newTask.classList.add('todo-item');
-        newTask.textContent = taskText;
-        newTask.addEventListener('click', (e) => {
+        const newTask = document.createElement('div');
+        newTask.classList.add('todo-item-container');
+
+        const taskTextElement = document.createElement('a');
+        taskTextElement.classList.add('todo-item');
+        taskTextElement.textContent = taskText;
+        newTask.appendChild(taskTextElement);
+
+        const editBtn = document.createElement('a');
+        editBtn.classList.add('edit-item');
+        editBtn.innerHTML = '&#x270E';
+        newTask.appendChild(editBtn);
+
+        taskTextElement.addEventListener('click', (e) => {
             e.preventDefault();
 
-            if (newTask.classList.contains('completed')) {
+            if (taskTextElement.classList.contains('completed')) {
                 newTask.remove();
                 if (list.children.length === 0) {
                     noTasksVisibilityCheck(list, currentDayIndex);
                 }
             } else {
-                newTask.classList.add('completed');
+                taskTextElement.classList.add('completed');
+            }
+
+        });
+
+        editBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const newTaskText = prompt('Edit task:', taskTextElement.textContent);
+            if (newTaskText !== null && newTaskText.trim() !== '') {
+                taskTextElement.textContent = newTaskText;
+            } else {
+                alert('Task text cannot be empty.');
             }
         });
+
         list.appendChild(newTask);
         taskInput.value = '';
     }
