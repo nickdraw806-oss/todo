@@ -175,25 +175,39 @@ const addTask = (list) => {
             e.preventDefault();
 
             if (taskTextElement.classList.contains('completed')) {
-                newTask.remove();
-                if (list.children.length === 0) {
-                    noTasksVisibilityCheck(list, currentDayIndex);
-                }
+                taskTextElement.classList.remove('completed');
+                editBtn.classList.remove('delete-item');
+                editBtn.removeEventListener('click', () => { });
+                editBtn.classList.add('edit-item');
+                editBtn.innerHTML = "&#x270E"
+                editBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const newTaskText = prompt('Edit task:', taskTextElement.textContent);
+                    if (newTaskText !== null && newTaskText.trim() !== '') {
+                        taskTextElement.textContent = newTaskText;
+                    } else {
+                        alert('Task text cannot be empty.');
+                    }
+                });
             } else {
                 taskTextElement.classList.add('completed');
+                editBtn.classList.remove('edit-item');
+                editBtn.removeEventListener('click', () => { });
+                editBtn.classList.add('delete-item');
+                editBtn.innerHTML = "&#10005"
+
+                editBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    newTask.remove();
+                    if (list.children.length === 0) {
+                        noTasksVisibilityCheck(list, currentDayIndex);
+                    }
+                })
             }
 
         });
 
-        editBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            const newTaskText = prompt('Edit task:', taskTextElement.textContent);
-            if (newTaskText !== null && newTaskText.trim() !== '') {
-                taskTextElement.textContent = newTaskText;
-            } else {
-                alert('Task text cannot be empty.');
-            }
-        });
+
 
         list.appendChild(newTask);
         taskInput.value = '';

@@ -110,6 +110,7 @@ hr {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    user-select: none;
 }
 
 .monday-container h4 {
@@ -147,10 +148,14 @@ hr {
 }
 
 .edit-item {
-    color: red;
+    color: rgb(74, 84, 184);
     cursor: pointer;
 }
 
+.delete-item {
+    color: red;
+    cursor: pointer;
+}
 
 
 /* mint: #ADEBB3 */
