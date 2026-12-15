@@ -2,7 +2,7 @@
 
 // !!! READ ME !!!
 // This code is a mess, I do not really want to keep everything tidy and up to a standart.
-// Why? Cuss i wanna do my game project more
+// Why? Cuss i wanna do my game project more than this todo list
 // AI was used in the making of this app, but mostly to explain bugs, errors,
 // possible ways to solve mentioned problems, and write repetetive lines of code
 
