@@ -25,16 +25,32 @@ const sundayList = document.querySelector('.sunday-container .todo-list');
 const todoLists = document.querySelectorAll('.todo-list');
 const noTasksMessages = document.querySelectorAll('.no-tasks');
 
-let visibleDay = "monday";
 
-const itemVisibilityCheck = (list, index) => {
-        if (list.children.length === 0) {
+const noTasksVisibilityCheck = (list, index) => {
+    if (list.children.length === 0) {
         todoLists[index].style.display = 'none';
         noTasksMessages[index].style.display = 'block';
     } else {
         todoLists[index].style.display = 'flex';
         noTasksMessages[index].style.display = 'none';
     }
+}
+
+const noTasksAssosiations = {
+    0: 'monday',
+    1: 'tuesday',
+    2: 'wednesday',
+    3: 'thursday',
+    4: 'friday',
+    5: 'saturday',
+    6: 'sunday'
+};
+
+let visibleDay = "monday";
+
+const setVisibleDay = (day) => {
+    visibleDay = noTasksAssosiations[day];
+    return visibleDay;
 }
 
 mondayLink.addEventListener('click', () => {
@@ -45,8 +61,8 @@ mondayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
-    visibleDay = 'monday';
-    itemVisibilityCheck(mondayList, 0);
+    visibleDay = setVisibleDay(0);
+    noTasksVisibilityCheck(mondayList, 0);
 });
 
 tuesdayLink.addEventListener('click', () => {
@@ -57,8 +73,8 @@ tuesdayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
-    visibleDay = 'tuesday';
-    itemVisibilityCheck(tuesdayList, 1);
+    visibleDay = setVisibleDay(1);
+    noTasksVisibilityCheck(tuesdayList, 1);
 });
 
 wednesdayLink.addEventListener('click', () => {
@@ -69,8 +85,8 @@ wednesdayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
-    visibleDay = 'wednesday';
-    itemVisibilityCheck(wednesdayList, 2);
+    visibleDay = setVisibleDay(2);
+    noTasksVisibilityCheck(wednesdayList, 2);
 });
 
 thursdayLink.addEventListener('click', () => {
@@ -81,8 +97,8 @@ thursdayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
-    visibleDay = 'thursday';
-    itemVisibilityCheck(thursdayList, 3);
+    visibleDay = setVisibleDay(3);
+    noTasksVisibilityCheck(thursdayList, 3);
 });
 
 fridayLink.addEventListener('click', () => {
@@ -93,8 +109,8 @@ fridayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'block';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'none';
-    visibleDay = 'friday';
-    itemVisibilityCheck(fridayList, 4);
+    visibleDay = setVisibleDay(4);
+    noTasksVisibilityCheck(fridayList, 4);
 });
 
 saturdayLink.addEventListener('click', () => {
@@ -105,8 +121,8 @@ saturdayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'block';
     sundayContainer.style.display = 'none';
-    visibleDay = 'saturday';
-    itemVisibilityCheck(saturdayList, 5);
+    visibleDay = setVisibleDay(5);
+    noTasksVisibilityCheck(saturdayList, 5);
 });
 
 sundayLink.addEventListener('click', () => {
@@ -117,8 +133,8 @@ sundayLink.addEventListener('click', () => {
     fridayContainer.style.display = 'none';
     saturdayContainer.style.display = 'none';
     sundayContainer.style.display = 'block';
-    visibleDay = 'sunday';
-    itemVisibilityCheck(sundayList, 6);
+    visibleDay = setVisibleDay(6);
+    noTasksVisibilityCheck(sundayList, 6);
 });
 
 const todoItems = document.querySelectorAll('.todo-item');
@@ -140,6 +156,7 @@ const addTaskBtn = document.querySelector('.create-task-btn');
 const addTask = (list) => {
     const taskInput = document.querySelector('.task-input');
     const taskText = taskInput.value.trim();
+    const currentDayIndex = Object.keys(noTasksAssosiations).find(key => noTasksAssosiations[key] === visibleDay);
     if (taskText) {
         const newTask = document.createElement('a');
         newTask.href = '#';
@@ -150,6 +167,9 @@ const addTask = (list) => {
 
             if (newTask.classList.contains('completed')) {
                 newTask.remove();
+                if (list.children.length === 0) {
+                    noTasksVisibilityCheck(list, currentDayIndex);
+                }
             } else {
                 newTask.classList.add('completed');
             }
@@ -157,7 +177,7 @@ const addTask = (list) => {
         list.appendChild(newTask);
         taskInput.value = '';
     }
-    itemVisibilityCheck(list, 0); // program needs to know which "no tasks" tag to show (maybe make assosiations with the lists and numbers)
+    noTasksVisibilityCheck(list, currentDayIndex);
 };
 
 addTaskBtn.addEventListener('click', (e) => {
