@@ -169,6 +169,14 @@ hr {
     cursor: pointer;
 }
 
+@media (max-width: 426px) {
+    .app-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
 
 /* mint: #ADEBB3 */
 /* beige: #EDE8D0 */
